@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header style="margin-bottom: 3rem;">
+    <h1>Market Analytics</h1>
+    <p style="color: var(--text-muted);">Top trending products and their current market positioning.</p>
+</header>
+
+
+
+<div class="glass-card table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Price (INR)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in range(products|length) %}
+            <tr>
+                <td>{{ products[i] }}</td>
+                <td style="font-family: monospace; font-size: 1.1em;">₹{{ prices[i] }}</td>
+                <td><span
+                        style="font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.1);">Tracked</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

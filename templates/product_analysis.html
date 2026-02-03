@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <a href="/search" style="color: var(--text-muted); text-decoration: none;">&larr; Back to Search</a>
+</div>
+
+<div class="glass-card" style="margin-bottom: 3rem;">
+    <h1 style="font-size: 2rem; margin-bottom: 1rem;">{{ product.name }}</h1>
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
+        <div>
+            <div class="stat-label">Current Price</div>
+            <div style="font-size: 2rem; font-weight: 700;">₹{{ product.current_price }}</div>
+        </div>
+        <div>
+            <div class="stat-label">Rating</div>
+            <div style="font-size: 2rem; font-weight: 700; color: #fbbf24;">{{ product.rating }} ★</div>
+        </div>
+        <div>
+            <div class="stat-label">Reviews</div>
+            <div style="font-size: 2rem; font-weight: 700;">{{ product.reviews }}</div>
+        </div>
+    </div>
+</div>
+
+<div
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+    <div class="glass-card">
+        <h3>Price History Trend</h3>
+        <canvas id="priceHistoryChart" data-current-price="{{ product.current_price }}"></canvas>
+    </div>
+    <div class="glass-card">
+        <h3>Demand Analysis</h3>
+        <canvas id="demandChart" data-rating="{{ product.rating }}" data-reviews="{{ product.reviews }}">
+        </canvas>
+    </div>
+</div>
+
+<div class="glass-card prediction-result" style="max-width: 800px; margin: 0 auto; padding: 3rem;">
+    <h2 style="margin-bottom: 2rem;">AI Pricing Analysis</h2>
+
+    <div class="action-badge {% if analysis.percent > 0 %}action-increase{% elif analysis.percent < 0 %}action-decrease{% else %}action-keep{% endif %}"
+        style="font-size: 1.5rem; padding: 1rem 3rem;">
+        {{ analysis.action|upper }}
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0; text-align: center;">
+        <div>
+            <div class="stat-label">Recommended Price</div>
+            <div class="stat-value" style="font-size: 2.5rem;">₹{{ analysis.new_price }}</div>
+        </div>
+        <div>
+            <div class="stat-label">Adjustment</div>
+            <div class="stat-value"
+                style="font-size: 2.5rem; color: {% if analysis.percent > 0 %}#34d399{% elif analysis.percent < 0 %}#f87171{% else %}#818cf8{% endif %};">
+                {{ '+' if analysis.percent > 0 else '' }}{{ analysis.percent }}%
+            </div>
+        </div>
+    </div>
+
+    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
+        {{ analysis.reason }}
+    </p>
+</div>
+{% endblock %}

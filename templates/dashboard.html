@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header style="margin-bottom: 3rem; text-align: center;">
+    <h1>Overview</h1>
+    <p style="color: var(--text-muted);">Real-time metrics from the Amazon product database.</p>
+</header>
+
+<div class="stats-grid">
+    <div class="glass-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value">{{ "{:,}".format(summary.products) }}</div>
+        <div style="color: var(--text-muted)">Indexed Items</div>
+    </div>
+
+    <div class="glass-card">
+        <div class="stat-label">Average Price</div>
+        <div class="stat-value">₹{{ summary.avg_price }}</div>
+        <div style="color: var(--text-muted)">Market Average</div>
+    </div>
+
+    <div class="glass-card">
+        <div class="stat-label">Average Rating</div>
+        <div class="stat-value">{{ summary.avg_rating }} <span style="font-size: 1.5rem; color: #fbbf24;">★</span></div>
+        <div style="color: var(--text-muted)">Customer Satisfaction</div>
+    </div>
+</div>
+
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>System Status</h2>
+    <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1rem;">
+        <div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981;">
+        </div>
+        <span>Pricing Engine Online</span>
+        <span style="color: var(--text-muted); margin-left: auto;">Model v1.0.2 Active</span>
+    </div>
+</div>
+{% endblock %}
